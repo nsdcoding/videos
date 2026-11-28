@@ -311,7 +311,7 @@ s7 = NS(
         Beat(147, "door", part=2, w=0.85, v=0.5, labels=[C(0, 5, "बस {:.0f} मिनट", v=0.26, dt=0.0, dur=1.2)]),
         Beat(148, "door", w=0.95, labels=[L("बाक़ी अपने आप", v=0.36, red=True, big=True, dt=0.6)]),
         Beat(149, "calendar", labels=[L("3. हर दिन का निशान", big=True, dt=0.2),
-                                      Grid(0.29, 0.71, 0.42, 0.86, 5, 6, 24, dt=1.2, step=0.15)]),
+                                      Grid(0.13, 0.852, 0.614, 0.88, 7, 5, 24, dt=1.2, step=0.15)]),
         Beat(150, "rainrun", labels=[L("जिस दिन सबसे कम मन हो…", big=True, dt=1.0, s=0.95)]),
         Beat(151, "rainrun", w=0.85, v=0.5, labels=[L("वही दिन 10 दिनों से क़ीमती", v=0.26, red=True, big=True, dt=1.6, s=0.9)]),
         Beat(152, "puddle", labels=[L("नतीजा बाद में दिखता है", dt=0.3)]),
