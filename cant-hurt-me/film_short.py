@@ -34,9 +34,9 @@ def TE(i):
 
 
 # ---------------------------------------------------------------- narration: three stretches
-# s52-53 the claim; s55-59 why (the brain, the governor, the last 100 m, fuel left);
+# s53 the claim (from "गॉगिंस का दावा है"); s55-59 why (the brain, the governor, the last 100 m, fuel left);
 # s61-64 what to do (a question, 10% more). The side remarks s54 and s60 are left out.
-RANGES = [(T(52) - 0.1, TE(53) + 0.15), (T(55) - 0.1, TE(59) + 0.15), (T(61) - 0.1, TE(64) + 0.25)]
+RANGES = [(T(53) - 0.1, TE(53) + 0.15), (T(55) - 0.1, TE(59) + 0.15), (T(61) - 0.1, TE(64) + 0.25)]
 GAP = 0.35
 OFFSETS, _acc = [], 0.4  # a breath of silence before the first word
 for a, b in RANGES:
@@ -103,7 +103,6 @@ items += [Bar(mx, my, 70, 700, S(T(53)) + 2.6, 4.2, 0, 0.4, vertical=True, t1=EN
           Counter(mx + 35, my - 70, 110, S(T(53)) + 2.6, S(T(53)) + 6.8, 0, 40, fmt="{:.0f}%", color=RED,
                   t_out=END1),
           Text("सिर्फ़", mx + 35, my - 160, 55, S(T(53)) + 5.5, t1=END1)]
-say("v_base", 0.4, 0.45, "सबसे मशहूर विचार", S(T(52)) + 0.2, h=84, kind="title", t1=S(T(53)) + 1.2)
 say("v_climb", 0.42, 0.62, "“अब और नहीं…”", S(T(53)) + 1.0, h=62, color=RED, kind="title", anim="stamp",
     t1=END1)
 # 2. why: the brain, its alarm, its governor
@@ -149,7 +148,6 @@ def C(name, u=0.5, v=0.5, w=FULL):
 
 keys = [
     (0.0, *C("v_base", 0.4, 0.74, 640)),
-    (S(T(52)) + 1.6, *C("v_base", 0.42, 0.62, 880), "hold"),
     (S(T(53)) + 2.4, *C("v_climb", 0.5, 0.5, FULL), "log"),     # climb the cliff with him
     (S(TE(53)), *C("v_climb", 0.5, 0.46, 900), "hold"),
     (S(T(55)) + 0.4, *C("v_head", 0.5, 0.5, FULL), "vw"),        # up into his head
@@ -170,7 +168,7 @@ keys = [
     (END + 0.5, 0, -5480, 7600, "hold"),
 ]
 
-# ---------------------------------------------------------------- hook header and call to action
+# ---------------------------------------------------------------- call to action
 
 
 def banner(text, color, px):
@@ -178,7 +176,6 @@ def banner(text, color, px):
     return to_surface(im), im.width, im.height
 
 
-HOOK = [banner("आप सिर्फ़ 40% पर", (240, 236, 228), 92), banner("रुक जाते हैं", (205, 40, 50), 92)]
 CTA = banner("पूरी कहानी: चैनल पर पूरा वीडियो", (240, 236, 228), 54)
 
 
@@ -186,25 +183,6 @@ class ShortFilm(Film):
     def frame(self, t, surf=None):
         surf = super().frame(t, surf)
         ctx = cairo.Context(surf)
-        u = clamp(t / 0.5)
-        k = 1 + 0.25 * (1 - back_out(u, 2.0)) if u < 1 else 1
-        top = H * 0.045
-        bh = sum(h for _, _, h in HOOK) - 30
-        ctx.set_source_rgba(*INK, 0.86 * clamp(u * 3))
-        ctx.rectangle(0, top - 10, W, bh + 20)
-        ctx.fill()
-        y = top - 18
-        for s, sw, sh in HOOK:
-            ctx.save()
-            ctx.translate(W / 2, y + sh / 2)
-            ctx.scale(k, k)
-            ctx.set_source_surface(s, -sw / 2, -sh / 2)
-            ctx.paint_with_alpha(clamp(u * 3))
-            ctx.restore()
-            y += sh - 30
-        ctx.set_source_rgb(*RED)
-        ctx.rectangle(0, top + bh + 10, W * clamp((t - 0.3) / 0.6), 8)
-        ctx.fill()
         a = ramp(t, VOICE_END - 0.4, 0.4)
         if a > 0:
             s, sw, sh = CTA

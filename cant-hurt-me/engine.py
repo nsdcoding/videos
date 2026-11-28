@@ -291,7 +291,7 @@ def rgb255(c):
 
 
 # frame margins; the bottom leaves room for subtitles (and, in a Short, the player's own buttons)
-SAFE_X, SAFE_TOP, SAFE_BOTTOM = (0.06, 0.19, 0.36) if SHORT else (0.04, 0.05, 0.13)
+SAFE_X, SAFE_TOP, SAFE_BOTTOM = (0.06, 0.09, 0.36) if SHORT else (0.04, 0.05, 0.13)
 # a tall frame shows only the middle of a wide panel; reach sideways for that panel's own labels
 REACH_X = 0.9 if SHORT else 0.0
 
