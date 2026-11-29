@@ -49,6 +49,25 @@ def load_img(path, blur=0):
     im = cv2.imread(WD + path) if os.path.exists(WD + path) else None
     if im is None:
         raise RuntimeError('missing image ' + path)
+    # trim flat borders/frames the model sometimes paints
+    g = im.astype(np.float32).mean(2)
+    def flat(v): return v.std() < 6 and (v.mean() > 225 or v.mean() < 18)
+    t0 = 0
+    while t0 < im.shape[0] // 6 and flat(g[t0]): t0 += 1
+    b0 = im.shape[0]
+    while b0 > im.shape[0] * 5 // 6 and flat(g[b0 - 1]): b0 -= 1
+    l0 = 0
+    while l0 < im.shape[1] // 6 and flat(g[:, l0]): l0 += 1
+    r0 = im.shape[1]
+    while r0 > im.shape[1] * 5 // 6 and flat(g[:, r0 - 1]): r0 -= 1
+    if t0 or l0 or b0 < im.shape[0] or r0 < im.shape[1]:
+        m = 6
+        im = im[t0 + m:b0 - m, l0 + m:r0 - m]
+        # restore 16:9 by centre crop
+        h, w = im.shape[:2]
+        if w / h > 16 / 9: nw = int(h * 16 / 9); im = im[:, (w - nw) // 2:(w - nw) // 2 + nw]
+        else: nh = int(w * 9 / 16); im = im[(h - nh) // 2:(h - nh) // 2 + nh]
+        im = cv2.resize(im, (2752, 1536), interpolation=cv2.INTER_CUBIC)
     if im.shape[1] != 2752:
         im = cv2.resize(im, (2752, 1536), interpolation=cv2.INTER_CUBIC)
     im = im[..., ::-1]
