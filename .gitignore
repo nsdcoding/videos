@@ -1,3 +1,16 @@
 sa.json
 *-key.json
 __pycache__/
+work/*.mp3
+work/*.mp4
+work/*.npy
+work/*.jpg
+work/*.png
+work/*.log
+work/img/
+work/chars/
+work/rig/
+work/seg/
+work/probe/
+work/fonts/
+work/sa.json
