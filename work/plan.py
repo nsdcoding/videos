@@ -160,7 +160,7 @@ PLAN = {
 ],
 10: [
  I("A circle of people around a campfire, some glowing warm and some casting dark shadows, symbolic of company.", 'out', kw='संगति'),
- I("A garland of fragrant marigold and jasmine flowers placed on a deity's head, the humble thread visible holding it.", 'up', kw='फूल के साथ धागा भी सिर पर'),
+ I("A fragrant garland of orange marigolds and white jasmine resting on a polished brass plate, the simple white cotton thread clearly visible running through the flowers, raised up high in warm golden temple-courtyard light with soft petals floating, no people, no faces, no deities.", 'up', kw='फूल के साथ धागा भी सिर पर'),
  T('chanakya', 'study', 'और तीखी चेतावनी'),
  I("A man pouring milk into a bowl for a coiled cobra whose fangs drip venom, ominous dusk.", 'in', kw='साँप को दूध'),
  I("A clean white cloth gradually stained grey as it lies in a muddy puddle, symbolic sequence.", 'in', kw='धीरे-धीरे वैसा ही'),
