@@ -3,7 +3,7 @@
 set -e
 cd /home/user/videos/work
 T=549.77   # chapter 11 title starts here (a pause) -> mid-roll promo
-ls seg/s*.mp4 | grep -v tmp | sort | sed "s/^/file '/; s/$/'/" > seg/list.txt
+ls seg/ | grep -E '^s[0-9]+\.mp4$' | sort | sed "s/^/file '/; s/$/'/" > seg/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy narr_video.mp4
 ffmpeg -v error -stats -y -i intro.mp4 -i narr_video.mp4 -i narr.mp3 -i promo.mp4 -filter_complex "
 [0:v]fps=30,format=yuv420p,setsar=1[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];
