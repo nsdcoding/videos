@@ -28,7 +28,7 @@ const path = require('path'), fs = require('fs');
   } else {
     const fps = +(d || 30), t0 = +a, t1 = +b;
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', c], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', c], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round((t1 - t0) * fps); const st = Date.now();
     for (let i = 0; i < n; i++) {
       await page.evaluate(t => renderFrame(t), t0 + i / fps);

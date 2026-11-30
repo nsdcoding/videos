@@ -117,7 +117,7 @@ T.list = (L, sp, p) => {
   const n = p.items.length, cw = Math.min(470, (1760 - (n - 1) * 40) / n), x0 = 960 - ((n - 1) * (cw + 40)) / 2;
   const cards = [];
   p.items.forEach(([w, label, im], k) => {
-    const x = x0 + k * (cw + 40), t = WT(sp, w);
+    const x = x0 + k * (cw + 40), t = k === 0 ? Math.min(WT(sp, w), sp.a + 0.5) : WT(sp, w);
     const card = box(L.cam, x, 520, { width: cw + 'px', height: '540px', background: CREAM, borderRadius: '24px', border: `6px solid ${MUSTARD}`,
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '24px' });
     const pic = el('img', card, { maxWidth: (cw * 0.62) + 'px', maxHeight: '290px' }, { src: A(im) });
