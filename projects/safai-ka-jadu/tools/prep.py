@@ -13,7 +13,7 @@ for f in sorted(os.listdir("raw")):
         else:
             subprocess.run([sys.executable, "tools/key.py", src, f"assets/{n}", "--single"], check=True, capture_output=True)
     if not n.startswith("bg_"): sizes[n] = list(Image.open(dst).size)
-ALIAS = {"bg_univ": "bg_tokyo", "bg_store": "bg_wardrobe", "bg_night": "bg_bedroom", "bg_bedroom_messy": "bg_messy",
+ALIAS = {"bg_messy": "bg_bedroom_messy", "bg_wardrobe": "bg_bedroom", "bg_univ": "bg_tokyo", "bg_store": "bg_wardrobe", "bg_night": "bg_bedroom", "bg_bedroom_messy": "bg_messy",
          "bg_sunrise": "bg_tidy", "shirt_gift_folded": "shirt_gift", "tv": "manual", "laptop": "phone", "wardrobe": "bg_wardrobe",
          "dumbbell": "brain", "weight": "trash_bag", "briefcase": "tax_folder", "sakura": "joy", "lightbulb": "joy", "magnifier": "calendar", "phone": "idcard"}
 have = {os.path.splitext(f)[0] for f in os.listdir("assets")}
