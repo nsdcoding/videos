@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 projects/*/out/chunks/
 projects/*/out/*.mp4
+projects/*/out/**/*.mp4
