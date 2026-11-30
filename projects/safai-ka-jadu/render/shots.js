@@ -74,8 +74,7 @@ T.rebound = (L, sp, p) => {
   const d = 'M' + pts.map(q => q.join(' ')).join(' L');
   const ln = inkPath(C, d, {}, { color: CORAL, width: 10 });
   const tUp = WT(sp, p.up), tDown = WT(sp, p.down);
-  TL.to(ln, { strokeDashoffset: 0.62, duration: 1.2, ease: 'power2.out' }, tUp);
-  TL.to(ln, { strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut' }, tDown);
+  draw(ln, tUp, Math.max(1.5, tDown - tUp + 2.2));
   const pk = tag(C, 'सोमवार: शानदार!', 800, 230, { fontSize: '34px', background: SAGE }); pop(pk, tUp + 1.0);
   if (p.label) { const e = stamp(C, 'रिबाउंड प्रभाव', 1250, 330, WT(sp, p.label), 70); }
   if (p.diet) { const t = WT(sp, p.diet); const e = img(C, 'scale', 1600, 520, 220); pop(e, t);
