@@ -46,7 +46,7 @@
 
 #MarieKondo #KonMari #BookSummaryInHindi #सफ़ाई #Decluttering #HindiBookSummary #Pustika
 
-## Tags (paste into the Tags box, 469 characters, under YouTube's 500 limit)
+## Tags (paste into the Tags box, 420 characters, under YouTube's 500 limit)
 
 marie kondo,konmari method,the life changing magic of tidying up,the life changing magic of tidying up summary in hindi,marie kondo book summary hindi,book summary in hindi,hindi book summary,konmari hindi,decluttering in hindi,ghar ki safai,safai kaise kare,ghar saaf kaise rakhe,spark joy,minimalism hindi,decluttering tips,kapde kaise fold kare,konmari folding,home organization hindi,सफ़ाई का जादू,मारी कोंडो,pustika
 
