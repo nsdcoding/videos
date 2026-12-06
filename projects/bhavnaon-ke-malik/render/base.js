@@ -7,7 +7,12 @@ function I(sub) {
   throw new Error('sentence not found: ' + sub);
 }
 // time of a word within the shot's span (number = seconds after shot start)
+// time of a cue; clamped so everything is on screen >= 2.2 s before the shot ends
 function WT(sp, w) {
+  const r = WT0(sp, w);
+  return sp.end ? Math.max(sp.a + 0.2, Math.min(r, sp.end - 2.2)) : r;
+}
+function WT0(sp, w) {
   if (w === undefined || w === null) return sp.a + 0.4;
   if (typeof w === 'number') return sp.a + 0.2 + w;
   for (let i = sp.i0; i <= sp.i1; i++) if (TIMING[i].text.includes(w)) return W_(i, w);

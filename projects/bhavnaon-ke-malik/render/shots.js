@@ -53,6 +53,19 @@ T.book = (L, sp, p) => {
   deco(L, sp, Object.assign({}, p, { title: null }));
 };
 
+// numbered step card that slides in over the start of a scene, then slides away
+function stepPanel(L, sp, p) {
+  const pan = el('div', L.cam, { position: 'absolute', left: 0, top: 0, width: '700px', height: '1080px', background: 'rgba(29,76,107,.96)', zIndex: 60 });
+  TL.set(pan, { x: -720 }, 0);
+  TL.fromTo(pan, { x: -720 }, { x: 0, duration: 0.5, ease: 'power3.out', immediateRender: false }, sp.a + 0.05);
+  const tOut = Math.max(sp.a + 2.6, Math.min(sp.a + 3.4, sp.end - 1.2));
+  TL.to(pan, { x: -720, duration: 0.5, ease: 'power3.in' }, tOut);
+  const ring = box(pan, 350, 360, { width: '300px', height: '300px', borderRadius: '50%', border: `10px solid ${WOOD}` });
+  const n = text(pan, p.n, 350, 380, { fontSize: '230px', color: WOOD, fontFamily: "'Rozha One'", fontWeight: 400 });
+  pop(ring, sp.a + 0.25); pop(n, sp.a + 0.4, { rot: -20 });
+  const lb = text(pan, p.label, 350, 680, { fontSize: '58px', color: PAPER, whiteSpace: 'normal', width: '580px' }); rise(lb, sp.a + 0.55);
+}
+
 // ---------- new templates ----------
 // flow of cards joined by + / → with an optional result card; p.fix replaces labels with remedies
 T.flow = (L, sp, p) => {
@@ -60,7 +73,7 @@ T.flow = (L, sp, p) => {
   if (p.title) { const e = text(C, p.title, 960, 140, { fontSize: '60px' }); rise(e, sp.a + 0.1); }
   const all = p.items.concat(p.res ? [p.res] : []);
   const n = all.length, gap = 420, x0 = 960 - (n - 1) * gap / 2;
-  const t0 = WT(sp, p.at);
+  const t0 = Math.min(WT(sp, p.at), sp.a + 0.5);
   all.forEach(([lab, im], k) => {
     const isRes = p.res && k === n - 1;
     const x = x0 + k * gap, t = isRes ? WT(sp, p.resAt !== undefined ? p.resAt : p.at) + (p.resAt !== undefined ? 0 : n * 0.45) : t0 + k * 0.45;
@@ -285,7 +298,7 @@ T.msg = (L, sp, p) => {
   const fig = person(C, p.pose, 380, 1000, 600, 2); rise(fig, sp.a + 0.15);
   const et = tag(C, p.emo, 380, 200, { fontSize: '56px', background: CORAL, color: PAPER }); pop(et, sp.a + 0.3);
   const env = img(C, 'envelope', 640, 520, 150);
-  const t = WT(sp, p.at);
+  const t = Math.min(WT(sp, p.at), sp.a + 0.6);
   TL.set(env, { autoAlpha: 0 }, 0);
   TL.fromTo(env, { x: 0, autoAlpha: 1, rotation: -10 }, { x: 360, rotation: 8, duration: 0.8, ease: 'power2.inOut', immediateRender: false }, t);
   TL.to(env, { autoAlpha: 0, scale: 0.5, duration: 0.2 }, t + 0.8);
@@ -338,10 +351,7 @@ T.counter = (L, sp, p) => {
 const SHOTS = [
   // 1 — emotions don't come from outside
   { k: 'भावनाएँ बाहर से नहीं आतीं', ch: '01' },
-  { k: 'हम मानकर चलते', t: 'scene', bg: 'bg_home', p: { gx: 560, thought: [[0.3, 'भावनाएँ बस हो जाती हैं…', 1260, 300]], props: [['cloud', 1300, 620, 260, 0.8]] } },
-  { k: 'किसी ने कुछ कहा', t: 'scene', bg: 'bg_office', p: { gx: 560, heads: [['गुस्सा', 'lead_angry']], cast: [['boss', 1400, 700, 0]], bubbles: [[0.1, 'यह क्या किया?!', 1150, 230]] } },
-  { k: 'कुछ बुरा हुआ', t: 'scene', bg: 'bg_home', p: { gx: 560, head: 'lead_sad', props: [['heart_broken', 1300, 460, 260, 0.3]] } },
-  { k: 'जैसे बारिश', t: 'scene', bg: 'bg_street', p: { gx: 760, head: 'lead_sad', props: [['storm', 760, 190, 380, 0.1], ['umbrella', 1450, 640, 260, 'भीग']] } },
+  { k: 'हम मानकर चलते', t: 'scene', bg: 'bg_home', p: { gx: 560, thought: [[0.3, 'भावनाएँ बस हो जाती हैं…', 1260, 240]], heads: [['गुस्सा', 'lead_angry'], ['दुख', 'lead_sad']], props: [['bubble_angry', 1150, 520, 220, 'कहा'], ['heart_broken', 1450, 520, 220, 'दुख'], ['storm', 1300, 780, 300, 'बारिश']] } },
   { k: 'पूरा तर्क इसके', t: 'book', p: { x: 640, tags: [['ख़िलाफ़', 'पर किताब कहती है: नहीं!', 1350, 560]], texts: [[0.2, 'टीबो म्यूरिस', 1350, 400, 64, CORAL]] } },
   { k: 'घटना और भावना के बीच', t: 'flow', p: { title: 'बीच में हमेशा कुछ है', at: 'घटना', op: '→', items: [['घटना', 'lightning'], ['व्याख्या', 'magnifier'], ['भावना', 'wave']], hi: 1 } },
   { k: 'वही घटना दो लोगों', t: 'compare', p: { head: [0, 'एक ही घटना'], left: { title: 'पहला व्यक्ति', guy: { head: 'lead_angry' }, note: 'गुस्सा' }, right: { title: 'दूसरा व्यक्ति', person: 'friend', h: 540, at: 'दोनों', note: 'शांत' }, footer: ['अर्थ', 'अलग अर्थ → अलग भावना'] } },
@@ -499,8 +509,7 @@ const SHOTS = [
   { k: 'दफ़्तर की झुँझलाहट', t: 'scene', bg: 'bg_home', p: { gx: 560, head: 'lead_hurt', props: [['briefcase', 1250, 620, 180, 0.2], ['fire', 1250, 400, 160, 'झुँझलाहट']], tags: [['पहचान', 'पहचानना = आधा इलाज', 1300, 820]] } },
   { k: 'दूसरों की भावनाओं को ठीक', t: 'compare', p: { left: { title: 'दूसरों की भावना ठीक करने का बोझ', prop: 'weight', w: 220, mark: 'cross' }, right: { title: 'अपनी भावना का बोझ दूसरों पर', prop: 'weight', w: 220, at: 'अपनी', mark: 'cross' }, footer: ['सिक्के', 'एक ही सिक्के के दो पहलू'] } },
   { k: 'जब कोई दुखी हो', t: 'scene', bg: 'bg_park', p: { gx: 1350, head: 'lead_calm', cast: [['wife', 560, 640, 0]], tags: [['सुनना', 'सुनना और साथ रहना काफ़ी', 960, 160]], texts: [['साथ', '♥', 960, 420, 110]] } },
-  { k: 'चौथी बात, सीमाएँ', t: 'icon', p: { prop: 'fence', w: 480, title: 'सीमाएँ' } },
-  { k: 'लगातार भावनात्मक', t: 'meter', p: { title: 'मन की बैटरी', from: 0.85, to: 0.1, at: 0.3, icon: 'battery_low', sub: ['कठोरता', 'दूरी बनाना कठोरता नहीं'] } },
+  { k: 'चौथी बात, सीमाएँ', t: 'meter', p: { title: 'सीमाएँ: मन की बैटरी', from: 0.85, to: 0.1, at: 'थका', icon: 'fence', sub: ['कठोरता', 'दूरी बनाना कठोरता नहीं'] } },
   { k: 'पहले सीमा बताइए', t: 'scene', bg: 'bg_home', p: { gx: 560, head: 'lead_stop', cast: [['friend', 1420, 640, 0.1]], bubbles: [['साफ़', 'मुझे यह ठीक नहीं लगता।', 1050, 230]], tags: [['दूरी', 'बार-बार? तो दूरी बढ़ाइए', 1050, 420]] } },
   { k: 'मन की शांति की रक्षा', t: 'compare', p: { left: { title: 'शरीर की रक्षा', prop: 'shield', w: 220, mark: 'check' }, right: { title: 'मन की रक्षा', prop: 'heart', w: 220, at: 'जितना', mark: 'check' }, footer: ['जायज़', 'दोनों उतने ही जायज़'] } },
 
@@ -581,7 +590,22 @@ function build() {
     rise(sub, 1.4, { from: 15 });
   }
   CUR = 0;
-  const resolved = SHOTS.map(s => { const i = I(s.k); CUR = i; return Object.assign({ i }, s); });
+  let resolved = SHOTS.map(s => { const i = I(s.k); CUR = i; return Object.assign({ i }, s); });
+  // keep every scene on screen long enough: a short shot absorbs the following shot(s);
+  // a short shot right before a chapter card is dropped so the previous shot carries on
+  const MIN = 3.4;
+  const startOf = n => n < resolved.length ? TIMING[resolved[n].i].start : TIMING[TIMING.length - 1].end + 0.6;
+  const before = resolved.map(s => s.k);
+  for (let n = 0; n < resolved.length; n++) {
+    const s = resolved[n], nx = resolved[n + 1], pv = resolved[n - 1];
+    if (s.ch || startOf(n + 1) - startOf(n) >= (s.t === 'step' ? 4.5 : MIN)) continue;
+    if (s.t === 'step' && nx && !nx.ch) {            // number card slides over the start of the next scene
+      nx.i = s.i; nx.stepPanel = s.p; resolved.splice(n, 1); n--; continue; }
+    if (pv && !pv.ch) { resolved.splice(n, 1); n -= 2; if (n < -1) n = -1; continue; }   // previous scene stays up longer
+    while (nx && resolved[n + 1] && !resolved[n + 1].ch && startOf(n + 1) - startOf(n) < MIN) {
+      const q = resolved[n + 1]; if (q.stepPanel) s.stepPanel = q.stepPanel; resolved.splice(n + 1, 1); }
+  }
+  const kept = new Set(resolved.map(s => s.k)); window.DROPPED = before.filter(k => !kept.has(k));
   resolved.forEach((s, n) => {
     const nx = resolved[n + 1];
     const i1 = nx ? nx.i - 1 : TIMING.length - 1;
@@ -591,11 +615,12 @@ function build() {
     const bg = s.bg || null;
     const L = layer(t0, t1, s.tr || TRANS[n % TRANS.length], bg);
     if (!bg && !(s.p && s.p.bgc)) el('div', L.cam, { position: 'absolute', inset: 0, background: PAPERBG });
-    const sp = { a: t0 + 0.2, b: TIMING[i1].end + LEAD, i0: s.i, i1 };
+    const sp = { a: t0 + 0.2, b: TIMING[i1].end + LEAD, i0: s.i, i1, end: t1 };
     const cm = CAMS[n % CAMS.length];
     camMove(L, Object.assign({}, cm[0]), Object.assign({}, cm[1]));
     if (bg) bgDrift(L, n % 2 ? -40 : 40);
     T[s.t](L, sp, s.p || {});
+    if (s.stepPanel) stepPanel(L, sp, s.stepPanel);
   });
   // outro
   const last = TIMING[TIMING.length - 1];

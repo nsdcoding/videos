@@ -98,7 +98,7 @@ function layer(t0, t1, trans = 'fade', bg = null) {
   const L = el('div', world(), { position: 'absolute', inset: 0, overflow: 'hidden', visibility: 'hidden' });
   const cam = el('div', L, { position: 'absolute', inset: 0, transformOrigin: '50% 50%' });
   if (bg) { const b = el('img', cam, { position: 'absolute', left: '-4%', top: '-4%', width: '108%', height: '108%', objectFit: 'cover' }, { src: A(bg) }); cam.bgImg = b; }
-  const d = 0.6;
+  const d = 0.8;
   TL.set(L, { visibility: 'visible', zIndex: Math.round(t0 * 10) }, t0);
   const fx = {
     fade: () => TL.fromTo(L, { opacity: 0 }, { opacity: 1, duration: d, ease: 'none' }, t0),
