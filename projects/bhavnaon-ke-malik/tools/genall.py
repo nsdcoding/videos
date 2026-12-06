@@ -9,40 +9,34 @@ def char(n, d, refs=()): J.append((n, f"{STYLE}. {d} Entire figure from head to 
 def prop(n, d): J.append((n, f"{STYLE}. A single object: {d}. {MAG}", "1:1", ()))
 def bg(n, d): J.append((n, f"{STYLE}. Wide background scene for an animated video, empty of people, eye-level view: {d}. Full-bleed illustration that fills the whole frame edge to edge, no border, no frame, no margin. Leave the lower middle area fairly open so characters can stand in front. No text.", "16:9", ()))
 exec(open('tools/jobs.py').read())
-import base64, time, threading, itertools
-LOCS = ["us-central1", "europe-west4", "us-west1", "europe-west1", "global", "us-east4", "us-south1", "europe-west9", "europe-north1", "us-east1"]
-_rr = itertools.count()
+import base64, time
+# Quota-friendly: one region, one request at a time, exponential backoff on 429/5xx.
+LOC = "us-central1"
 def gen(prompt, out, aspect, refs):
     parts = [{"inlineData": {"mimeType": "image/png", "data": base64.b64encode(open(r, "rb").read()).decode()}} for r in refs]
     parts.append({"text": prompt})
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
-    for attempt in range(400):
-        loc = LOCS[next(_rr) % len(LOCS)]
-        host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
-        url = f"https://{host}/v1/projects/{vx.project}/locations/{loc}/publishers/google/models/gemini-2.5-flash-image:generateContent"
+    url = f"https://{LOC}-aiplatform.googleapis.com/v1/projects/{vx.project}/locations/{LOC}/publishers/google/models/gemini-2.5-flash-image:generateContent"
+    wait = 30
+    for attempt in range(6):
         if not vx.creds.valid: vx.creds.refresh(vx.Request())
-        try:
-            r = vx.requests.post(url, json=body, timeout=200, headers={"Authorization": f"Bearer {vx.creds.token}"})
-        except Exception as e:
-            print("  net", loc, e, flush=True); time.sleep(3); continue
+        r = vx.requests.post(url, json=body, timeout=200, headers={"Authorization": f"Bearer {vx.creds.token}"})
         if r.status_code == 200:
-            ps = r.json()["candidates"][0]["content"].get("parts", [])
-            d = [p["inlineData"] for p in ps if "inlineData" in p]
-            if d: open(out, "wb").write(base64.b64decode(d[0]["data"])); return loc
-            print("  nomedia", out, flush=True)
-        elif r.status_code not in (429, 500, 503, 404):
-            print("  ERR", r.status_code, r.text[:200], flush=True)
-        time.sleep(4)
+            d = [p["inlineData"] for p in r.json()["candidates"][0]["content"].get("parts", []) if "inlineData" in p]
+            if d: open(out, "wb").write(base64.b64decode(d[0]["data"])); return LOC
+        elif r.status_code not in (429, 500, 503):
+            raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        time.sleep(wait); wait = min(wait * 2, 600)
     raise RuntimeError("gave up " + out)
 only = set(sys.argv[1:])
 def run(j):
     n, p, a, r = j
     out = f"raw/{n}.png"
     if os.path.exists(out) or (only and n not in only): return
-    for k in range(8):
-        try: loc = gen(p, out, a, list(r)); print("ok", n, loc, flush=True); return
-        except BaseException as e: print("ERR", n, str(e)[:200], flush=True); __import__("time").sleep(40 + 20 * k)
+    try: print("ok", n, gen(p, out, a, list(r)), flush=True)
+    except Exception as e: print("ERR", n, str(e)[:200], flush=True)
+    time.sleep(6)
 J.sort(key=lambda j: not j[0].startswith("bg_"))
 J = [j for j in J if j[0] != "bg_paper"]
-with cf.ThreadPoolExecutor(4) as ex: list(ex.map(run, J))
+for j in J: run(j)
