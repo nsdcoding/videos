@@ -61,3 +61,53 @@ master your emotions,master your emotions summary in hindi,thibaut meurisse,mast
 ## Pinned comment
 
 आपको सबसे ज़्यादा कौन-सी भावना परेशान करती है — गुस्सा, डर, चिंता या पुरानी बातें? 👇 कमेंट में बताइए! और 1000+ हिंदी किताबें पढ़ने-सुनने के लिए: https://pustika.co.in
+
+## Hinglish version
+
+### Title (pick one)
+
+1. Apni Bhavnaon Ke Malik Baniye | Master Your Emotions Book Summary in Hindi | Thibaut Meurisse
+2. Gussa, Darr Aur Chinta Par Kaabu Kaise Paayein? | Master Your Emotions Hindi Summary
+3. Emotions Bahar Se Nahi Aate | Master Your Emotions Summary in Hindi
+
+### Description
+
+Kya koi ek baat aapka poora din kharab kar deti hai? Gussa, darr, chinta ya purani baatein baar-baar pareshan karti hain? Thibaut Meurisse ki kitaab "Master Your Emotions" batati hai ki ghatna aur bhavna ke beech hamesha ek cheez khadi hoti hai, aur woh hai aapki vyakhya (interpretation). Aur jo andar hai, us par kaam kiya ja sakta hai.
+
+Is video mein aap jaanenge:
+✔ Bhavna banti kaise hai: Vyakhya + Pehchaan + Dohraav
+✔ Emotion aur mood ka farq, aur neend, bhookh, thakaan ka asar
+✔ "Kahani vs Tathya": do khaanon wala exercise
+✔ Chinta se nipatne ke 5 steps, aur gusse ke saath kya karein
+✔ Apne saath narmi, comparison, rishte aur boundaries
+✔ Roz ke tools aur 30 din ka plan
+
+⏱️ Chapters
+0:00 Bhavnaayein bahar se nahi aatin
+1:13 Bhavna banti kaise hai
+2:10 Bhavna aur mood mein farq
+3:12 Dimaag ka negative jhukaav
+4:11 Bhavna ek sandeshvahak hai
+5:08 Kahani vs Tathya
+6:07 Vyakhya badalne ka tareeka
+6:59 Ahankaar aur tulna
+7:54 Jo beet gaya use chhodna
+9:01 Apne saath narmi
+9:53 Darr aur chinta se nipatna
+11:14 Gusse ke saath kya karein
+12:24 Bhavnaayein aur rishte
+13:38 Roz ke tools
+14:30 Maahaul bhi bhavna banata hai
+15:41 Jab madad zaroori ho
+16:33 30 din ka plan
+17:22 Aakhri baat
+
+📚 1000+ Hindi books — padhiye bhi, suniye bhi: https://pustika.co.in
+
+Is hafte ka chhota task: din mein teen baar rukkar ek shabd mein likhiye ki aap kya mehsoos kar rahe hain, aur comment mein bataiye kya paaya! 👇
+
+Video achha laga ho to Like kijiye, channel ko Subscribe kijiye aur Bell icon dabaiye 🔔
+
+⚠️ Yeh Thibaut Meurisse ki kitaab ke vichaaron par aadharit ek independent Hindi summary hai, original book ka anuvaad nahi. Yeh general jaankari hai aur kisi mental health treatment ka vikalp nahi hai. Agar aap lambe samay se udaas hain ya khud ko nuksaan pahunchane ke vichaar aate hain, to kripya kisi qualified doctor ya psychologist se turant baat karein.
+
+#MasterYourEmotions #BookSummaryInHindi #HindiBookSummary #SelfHelp #EmotionalIntelligence #Pustika
